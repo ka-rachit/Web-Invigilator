@@ -1,0 +1,67 @@
+{
+  "family": "generic",
+  "version": "1.0.0",
+  "priority": 999,
+  "detect": {
+    "selectors": [
+      "[role='dialog'][aria-label*='cookie' i]",
+      "[role='dialog'][aria-label*='consent' i]",
+      "[role='dialog'][aria-label*='privacy' i]",
+      "[id*='cookie-banner' i]",
+      "[id*='cookie-consent' i]",
+      "[class*='cookie-banner' i]",
+      "[class*='cookie-consent' i]",
+      "[data-testid*='cookie-banner' i]"
+    ],
+    "globals": []
+  },
+  "rejectAllSelectors": [
+    "button:has-text('Reject all')",
+    "button:has-text('Reject All')",
+    "button:has-text('Decline all')",
+    "button:has-text('Decline All')",
+    "button:has-text('Decline')",
+    "button:has-text('Reject')",
+    "button:has-text('Only necessary')",
+    "button:has-text('Strictly necessary only')",
+    "button:has-text('Essential only')",
+    "button:has-text('Alles ablehnen')",
+    "button:has-text('Nur notwendige')",
+    "button:has-text('Tout refuser')",
+    "button:has-text('Rechazar todo')",
+    "button:has-text('Rifiuta tutto')",
+    "button:has-text('Alles weigeren')",
+    "a[role='button']:has-text('Reject all')",
+    "a[role='button']:has-text('Decline all')",
+    "[role='button']:has-text('Reject')",
+    "button:has-text('Reject non-essential')",
+    "a:has-text('Reject non-essential')"
+  ],
+  "openSettingsSelectors": [
+    "button:has-text('Manage preferences')",
+    "button:has-text('Cookie settings')",
+    "button:has-text('Manage cookies')",
+    "button:has-text('Customize')",
+    "button:has-text('More options')",
+    "button:has-text('Preferences')"
+  ],
+  "toggles": {
+    "containerSelector": "[role='dialog'], [id*='cookie' i], [class*='cookie' i]",
+    "toggleSelector": "input[type='checkbox'], [role='switch'], [role='checkbox']",
+    "labelSelector": "label",
+    "defaultPolarity": "OPT_IN",
+    "lockedPatterns": ["strictly necessary", "necessary", "essential", "always active", "required"]
+  },
+  "saveSelectors": [
+    "button:has-text('Save preferences')",
+    "button:has-text('Save choices')",
+    "button:has-text('Confirm my choices')",
+    "button:has-text('Save settings')",
+    "button:has-text('Save')"
+  ],
+  "reopenSelectors": [
+    "button:has-text('Cookie settings')",
+    "a:has-text('Cookie settings')"
+  ],
+  "verify": {}
+}

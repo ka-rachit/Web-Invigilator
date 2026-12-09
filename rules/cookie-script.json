@@ -1,0 +1,34 @@
+{
+  "family": "cookie-script",
+  "version": "1.0.0",
+  "priority": 25,
+  "detect": {
+    "selectors": ["#cookiescript_injected", "#cookiescript_injected_wrapper"],
+    "globals": ["CookieScript"]
+  },
+  "rejectAllSelectors": [
+    "#cookiescript_reject",
+    "[data-cs-reject]"
+  ],
+  "openSettingsSelectors": [
+    "#cookiescript_manage",
+    "#cookiescript_show_preferences"
+  ],
+  "toggles": {
+    "containerSelector": "#cookiescript_injected",
+    "toggleSelector": "input.cookiescript_checkbox[type='checkbox']",
+    "labelSelector": "label, .cookiescript_checkbox_text",
+    "defaultPolarity": "OPT_IN",
+    "lockedPatterns": ["strictly necessary", "strict", "necessary", "essential"]
+  },
+  "saveSelectors": [
+    "#cookiescript_save"
+  ],
+  "reopenSelectors": [
+    "#cookiescript_badge"
+  ],
+  "verify": {
+    "cookieName": "CookieScriptConsent",
+    "rejectIndicatorRegex": "reject|\"categories\":\\[\\]|\"action\":\"reject\""
+  }
+}

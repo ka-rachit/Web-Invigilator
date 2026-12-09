@@ -1,0 +1,37 @@
+{
+  "family": "quantcast_tcf",
+  "version": "1.0.0",
+  "priority": 40,
+  "detect": {
+    "selectors": [".qc-cmp2-container", "#qc-cmp2-ui", "[class*='sp_message_container']"],
+    "globals": ["__tcfapi"]
+  },
+  "rejectAllSelectors": [
+    "button[mode='secondary']:has-text('DISAGREE')",
+    "button:has-text('Reject all')",
+    "button:has-text('Disagree')"
+  ],
+  "openSettingsSelectors": [
+    "button[mode='link']",
+    "button:has-text('MORE OPTIONS')",
+    "button:has-text('Manage')"
+  ],
+  "toggles": {
+    "containerSelector": ".qc-cmp2-summary-section, .qc-cmp2-purposes-info, .tcf-preferences",
+    "toggleSelector": "[role='switch'], input[type='checkbox']",
+    "labelSelector": ".qc-cmp2-purpose-title, label",
+    "defaultPolarity": "OPT_IN",
+    "lockedPatterns": ["strictly necessary", "essential", "always active"]
+  },
+  "legitimateInterest": {
+    "tabSelectors": ["button:has-text('Legitimate Interest')", ".qc-cmp2-li-tab"],
+    "objectAllSelectors": ["button:has-text('Object to all')", "button:has-text('REJECT ALL')"]
+  },
+  "saveSelectors": [
+    "button:has-text('SAVE & EXIT')",
+    "button:has-text('Save preferences')"
+  ],
+  "verify": {
+    "cmpApi": "tcf"
+  }
+}

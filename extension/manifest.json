@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Web Invigilator",
+  "version": "0.1.0",
+  "description": "Click-to-run cookie consent manager that rejects non-essential cookies.",
+  "permissions": ["activeTab", "debugger", "scripting"],
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Reject non-essential cookies"
+  }
+}

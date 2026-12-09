@@ -1,0 +1,34 @@
+{
+  "family": "didomi",
+  "version": "1.0.0",
+  "priority": 30,
+  "detect": {
+    "selectors": ["#didomi-host", "#didomi-notice", ".didomi-popup-container"],
+    "globals": ["Didomi"]
+  },
+  "rejectAllSelectors": [
+    "#didomi-notice-disagree-button",
+    "button.didomi-components-button--secondary[aria-label*='Disagree']"
+  ],
+  "openSettingsSelectors": [
+    "#didomi-notice-learn-more-button"
+  ],
+  "toggles": {
+    "containerSelector": ".didomi-consent-popup-preferences",
+    "toggleSelector": "input[type='checkbox'], [role='switch']",
+    "labelSelector": ".didomi-consent-popup-category-title, label",
+    "defaultPolarity": "OPT_IN",
+    "lockedPatterns": ["strictly necessary", "essential", "always active"]
+  },
+  "saveSelectors": [
+    ".didomi-consent-popup-actions button[aria-label*='Save']",
+    "button.didomi-components-button--primary"
+  ],
+  "reopenSelectors": [
+    "#didomi-preferences-button"
+  ],
+  "verify": {
+    "cmpApi": "didomi",
+    "cookieName": "didomi_token"
+  }
+}

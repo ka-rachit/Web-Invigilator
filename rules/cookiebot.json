@@ -1,0 +1,35 @@
+{
+  "family": "cookiebot",
+  "version": "1.0.0",
+  "priority": 20,
+  "detect": {
+    "selectors": ["#CybotCookiebotDialog", "#CookiebotWidget"],
+    "globals": ["Cookiebot"]
+  },
+  "rejectAllSelectors": [
+    "#CybotCookiebotDialogBodyButtonDecline",
+    "#CybotCookiebotDialogBodyLevelButtonLevelOptinDeclineAll"
+  ],
+  "openSettingsSelectors": [
+    "#CybotCookiebotDialogBodyLevelButtonCustomize",
+    "#CybotCookiebotDialogBodyButtonDetails"
+  ],
+  "toggles": {
+    "containerSelector": "#CybotCookiebotDialog",
+    "toggleSelector": "input[type='checkbox'][id^='CybotCookiebotDialogBodyLevelButton']",
+    "labelSelector": "label",
+    "defaultPolarity": "OPT_IN",
+    "lockedPatterns": ["necessary", "strictly necessary", "required"]
+  },
+  "saveSelectors": [
+    "#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowallSelection"
+  ],
+  "reopenSelectors": [
+    "#CookiebotWidget button",
+    "a[href*='Cookiebot.renew']"
+  ],
+  "verify": {
+    "cmpApi": "cookiebot",
+    "cookieName": "CookieConsent"
+  }
+}

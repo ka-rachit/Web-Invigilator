@@ -1,0 +1,40 @@
+{
+  "family": "onetrust",
+  "version": "1.0.0",
+  "priority": 10,
+  "detect": {
+    "selectors": ["#onetrust-banner-sdk", "#onetrust-consent-sdk", "#onetrust-pc-sdk"],
+    "globals": ["OneTrust", "OnetrustActiveGroups"]
+  },
+  "rejectAllSelectors": [
+    "#onetrust-reject-all-handler",
+    "button.ot-pc-refuse-all-handler"
+  ],
+  "openSettingsSelectors": [
+    "#onetrust-pc-btn-handler",
+    ".cookie-setting-link"
+  ],
+  "toggles": {
+    "containerSelector": "#onetrust-pc-sdk, .ot-sdk-container",
+    "toggleSelector": "input.category-switch-handler[type='checkbox']",
+    "labelSelector": ".ot-cat-header, label",
+    "defaultPolarity": "OPT_IN",
+    "lockedPatterns": ["strictly necessary", "always active", "essential"]
+  },
+  "legitimateInterest": {
+    "tabSelectors": [".ot-leg-btn", "button:has-text('Legitimate Interest')"],
+    "objectAllSelectors": [".ot-obj-all-btn", "button:has-text('Object to All')"]
+  },
+  "saveSelectors": [
+    ".save-preference-btn-handler",
+    "button.onetrust-close-btn-handler"
+  ],
+  "reopenSelectors": [
+    "#ot-sdk-btn",
+    ".ot-sdk-show-settings"
+  ],
+  "verify": {
+    "cmpApi": "onetrust",
+    "cookieName": "OptanonConsent"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "family": "usercentrics",
+  "version": "1.0.0",
+  "priority": 35,
+  "detect": {
+    "selectors": ["#usercentrics-root", "#usercentrics-cmp-ui"],
+    "globals": ["UC_UI"]
+  },
+  "rejectAllSelectors": [
+    "button[data-testid='uc-deny-all-button']",
+    "button:has-text('Deny')",
+    "button:has-text('Reject All')"
+  ],
+  "openSettingsSelectors": [
+    "button[data-testid='uc-more-button']",
+    "button:has-text('More Information')",
+    "button:has-text('Settings')"
+  ],
+  "toggles": {
+    "containerSelector": "#usercentrics-root, #usercentrics-cmp-ui",
+    "toggleSelector": "button[role='switch'], input[type='checkbox']",
+    "labelSelector": "span, label",
+    "defaultPolarity": "OPT_IN",
+    "lockedPatterns": ["essential", "strictly necessary", "required", "always active"]
+  },
+  "saveSelectors": [
+    "button[data-testid='uc-save-button']",
+    "button:has-text('Save Settings')"
+  ],
+  "verify": {
+    "cmpApi": "tcf"
+  }
+}

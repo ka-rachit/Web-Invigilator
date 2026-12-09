@@ -1,0 +1,32 @@
+{
+  "family": "trustarc",
+  "version": "1.0.0",
+  "priority": 50,
+  "detect": {
+    "selectors": ["#truste-consent-track", "#consent_blackbar", ".truste_box_overlay"],
+    "globals": ["truste"]
+  },
+  "rejectAllSelectors": [
+    "#truste-consent-required",
+    "a.rejectAll",
+    "button:has-text('Reject All')"
+  ],
+  "openSettingsSelectors": [
+    "#truste-show-consent",
+    "a.showSettings"
+  ],
+  "toggles": {
+    "containerSelector": ".truste_box_overlay, #truste-consent-track",
+    "toggleSelector": "input[type='checkbox'], [role='switch']",
+    "labelSelector": "label",
+    "defaultPolarity": "OPT_IN",
+    "lockedPatterns": ["required", "strictly necessary", "essential"]
+  },
+  "saveSelectors": [
+    "a.submit",
+    "button:has-text('Save Preferences')"
+  ],
+  "verify": {
+    "cookieName": "notice_gdpr_prefs"
+  }
+}

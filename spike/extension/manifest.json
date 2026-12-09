@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Web Invigilator Spike",
+  "version": "0.0.1",
+  "permissions": ["activeTab", "debugger", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Run Spike"
+  }
+}
