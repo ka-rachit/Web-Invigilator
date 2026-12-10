@@ -6,3 +6,4 @@ extension/dist/
 logs/
 *.log
 .DS_Store
+prompt.md
