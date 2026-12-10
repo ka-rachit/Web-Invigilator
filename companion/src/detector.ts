@@ -88,8 +88,10 @@ function buildFrameScanExpression(
 
       for (const sel of rule.selectors) {
         const els = queryDeep(sel);
-        if (els.some(isElVisible)) {
-          matchedSelector = sel;
+        const visibleEl = els.find(isElVisible);
+        if (visibleEl) {
+          visibleEl.setAttribute("data-wi-banner", "1");
+          matchedSelector = "[data-wi-banner='1']";
           break;
         }
       }
@@ -99,8 +101,10 @@ function buildFrameScanExpression(
         if (hasGlobal) {
           for (const sel of rule.selectors) {
             const els = queryDeep(sel);
-            if (els.some(isElVisible)) {
-              matchedSelector = sel;
+            const visibleEl = els.find(isElVisible);
+            if (visibleEl) {
+              visibleEl.setAttribute("data-wi-banner", "1");
+              matchedSelector = "[data-wi-banner='1']";
               break;
             }
           }

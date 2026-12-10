@@ -12,6 +12,10 @@ export async function startFixtureServer(): Promise<FixtureServer> {
 
   const iframeServer = http.createServer((req, res) => {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    if (req.url === "/slow-subframe") {
+      res.end("<html><body><script>setTimeout(()=>{const t=Date.now(); while(Date.now()-t<15000){}},50)</script></body></html>");
+      return;
+    }
     res.end(`<!DOCTYPE html>
 <html><body>
   <div id="onetrust-banner-sdk" role="dialog" aria-label="Cookie consent">
@@ -207,7 +211,7 @@ export async function startFixtureServer(): Promise<FixtureServer> {
     </body></html>`,
 
     "/slow-iframe-page": () => `<!DOCTYPE html><html><head><title>Slow Iframe</title></head><body>
-      <iframe src="/slow-subframe" width="200" height="100"></iframe>
+      <iframe src="http://127.0.0.1:${iframePort}/slow-subframe" width="200" height="100"></iframe>
       <div id="onetrust-banner-sdk" role="dialog">
         <p>Cookies notice</p>
         <button id="onetrust-reject-all-handler" onclick="window.OnetrustActiveGroups='C0001'; document.getElementById('onetrust-banner-sdk').style.display='none';">Reject All</button>

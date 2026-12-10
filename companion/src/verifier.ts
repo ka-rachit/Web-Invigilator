@@ -74,14 +74,19 @@ async function isBannerGone(frame: Frame, bannerSelector: string | null): Promis
 async function isScrollLockReleased(page: Page): Promise<boolean> {
   try {
     return await page.evaluate(() => {
-      const htmlStyle = window.getComputedStyle(document.documentElement);
-      const bodyStyle = window.getComputedStyle(document.body);
-      const locked =
-        htmlStyle.overflow === "hidden" ||
-        bodyStyle.overflow === "hidden" ||
-        htmlStyle.overflowY === "hidden" ||
-        bodyStyle.overflowY === "hidden";
-      return !locked;
+      const LOCK_CLASS_RE = /\b(modal-open|no-scroll|noscroll|scroll-lock|overflow-hidden)\b/i;
+      for (const el of [document.documentElement, document.body]) {
+        if (!el) continue;
+        const inlineOverflow = el.style.overflow === "hidden" || el.style.overflowY === "hidden";
+        const hasLockClass = LOCK_CLASS_RE.test(el.className || "");
+        if (inlineOverflow || hasLockClass) {
+          const computed = window.getComputedStyle(el);
+          if (computed.overflow === "hidden" || computed.overflowY === "hidden") {
+            return false;
+          }
+        }
+      }
+      return true;
     });
   } catch {
     return true;
@@ -268,8 +273,13 @@ export async function verifyConsentOutcome(
 ): Promise<VerificationResult> {
   const layersPassed: string[] = [];
 
-  // V1: Immediate UI check + scroll lock
-  const v1Now = await isBannerGone(frame, bannerSelector);
+  // V1: Poll up to 1000ms for fade-out animations/unmounts before failing
+  let v1Now = await isBannerGone(frame, bannerSelector);
+  const fadeDeadline = Date.now() + 1000;
+  while (!v1Now.gone && Date.now() < fadeDeadline) {
+    await new Promise((r) => setTimeout(r, 150));
+    v1Now = await isBannerGone(frame, bannerSelector);
+  }
   if (!v1Now.gone) {
     return {
       passed: false,
